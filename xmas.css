@@ -1,0 +1,102 @@
+/* Christmas layer. Loaded only by xmas.js when the season switch is on. */
+html.xmas { --xmas-red: #8e1426; --xmas-red-deep: #5a0b17; --xmas-pine: #1f3b2a; --xmas-snow: #f7fbff; }
+
+/* Falling snow above the page, below the help phone and the overlays. */
+.xmas-snow { position: fixed; inset: 0; z-index: 8900; width: 100%; height: 100%; pointer-events: none; }
+
+/* Snow caps on every LCT logo. */
+.xmas-cap { position: absolute; z-index: 3; pointer-events: none; overflow: visible; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .35)); }
+html.luxe .site-header .brand-icon .xmas-cap { mix-blend-mode: normal; }
+
+/* Announcement strip: deep Christmas red, snowflakes, a frosted greeting and a string of lights. */
+html.xmas .luxe-announce.xmas-announce {
+  padding: .66rem 1rem 1.05rem;
+  background:
+    radial-gradient(circle at 12% 30%, rgb(255 255 255 / .07) 0 1px, transparent 1.5px) 0 0 / 46px 38px,
+    radial-gradient(circle at 70% 70%, rgb(255 255 255 / .06) 0 1px, transparent 1.5px) 0 0 / 61px 44px,
+    linear-gradient(180deg, var(--xmas-red) 0%, var(--xmas-red-deep) 100%);
+  color: var(--xmas-snow);
+  text-shadow: 0 0 .6em rgb(255 255 255 / .35);
+}
+html.xmas .xmas-announce b { color: #f3dca2; margin-inline: .8em; text-shadow: 0 0 .5em rgb(243 220 162 / .7); }
+html.xmas .xmas-announce .xmas-greet {
+  font-family: var(--serif); font-size: 1.32em; letter-spacing: .14em; text-transform: none; font-weight: 400;
+  background: linear-gradient(100deg, #f3dca2, #fff7e2 45%, #e3c27a 60%, #fff3d6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none; vertical-align: -.06em;
+}
+html.xmas .xmas-announce .xmas-star { color: #f3dca2; }
+html.xmas .luxe-announce.xmas-announce::after { background: linear-gradient(100deg, transparent 40%, rgb(255 240 210 / .35) 50%, transparent 60%); }
+
+/* String of lights hanging along the lower edge of the strip. */
+.xmas-lights {
+  position: absolute; left: 0; right: 0; bottom: .18rem; height: .7rem; display: flex; justify-content: space-between; padding-inline: .6rem; pointer-events: none;
+  background: radial-gradient(ellipse 50% 100% at 50% 0, transparent 62%, rgb(20 40 28 / .9) 64% 70%, transparent 72%) 0 -.38rem / 2.6% .8rem repeat-x;
+}
+.xmas-lights i {
+  --c: #ffd36b; width: .34rem; height: .5rem; border-radius: 50% 50% 46% 46%; margin-top: .12rem; background: var(--c);
+  box-shadow: 0 0 .35rem .05rem var(--c);
+}
+.xmas-lights i:nth-child(4n + 2) { --c: #ff5a5a; }
+.xmas-lights i:nth-child(4n + 3) { --c: #7fe0a8; }
+.xmas-lights i:nth-child(4n + 4) { --c: #8ec5ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-lights i { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+  .xmas-lights i:nth-child(3n) { animation-delay: -.8s; }
+  .xmas-lights i:nth-child(3n + 1) { animation-delay: -1.6s; animation-duration: 3.1s; }
+}
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; filter: none; } 50% { opacity: .35; filter: saturate(.6); } }
+@media (max-width: 600px) {
+  .xmas-lights i:nth-child(n + 25) { display: none; }
+  html.xmas .xmas-announce .xmas-greet { font-size: 1.2em; }
+}
+
+/* Snow lying along the header's lower edge and on top of the footer. */
+/* The header is already sticky (desktop) or relative (mobile), so the drift can hang from it. */
+.xmas-drift {
+  position: absolute; left: 0; right: 0; bottom: -3px; height: 12px; z-index: 2; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath fill='%23f7fbff' d='M0 16V9C9 4 20 3 31 7s20 0 31-2 22 3 32 3 18-4 26 1v8z'/%3E%3Cpath fill='%23dbe6f1' d='M0 16v-3c14-2 28 1 42 0s30-3 46-1 22 2 32 1v3z'/%3E%3C/svg%3E") 0 100% / 120px 12px repeat-x;
+  filter: drop-shadow(0 -1px 1px rgb(0 0 0 / .25));
+}
+html.xmas .site-footer { position: relative; }
+.xmas-drift-ground { top: -14px; bottom: auto; height: 16px; background-size: 150px 16px; }
+
+/* Snow ledges on dividers, cards and buttons. */
+.xmas-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 30; pointer-events: none; }
+.xmas-ledge {
+  position: absolute; left: -1px; right: -1px; top: -7px; height: 8px; z-index: 3; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' viewBox='0 0 64 10' preserveAspectRatio='none'%3E%3Cpath fill='%23f7fbff' d='M0 10V6C5 3 10 2 16 4s10-2 16-2 11 3 16 3 11-3 16 0v5z'/%3E%3Cpath fill='%23d9e4ef' d='M0 10V8.6c10-1 22 .4 32 0s22-1 32 0V10z'/%3E%3C/svg%3E") 0 100% / 64px 8px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / .28));
+  transition: opacity .8s ease;
+}
+.xmas-layer .xmas-ledge { right: auto; }
+/* On the ornament lines the snow sits on the two hairlines and leaves the diamond free. */
+.xmas-ledge-ornament {
+  height: 7px;
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - min(14rem, 28vw) - 1.6rem), #000 calc(50% - min(14rem, 28vw) + 1rem), #000 calc(50% - 1.6rem), transparent calc(50% - 1rem), transparent calc(50% + 1rem), #000 calc(50% + 1.6rem), #000 calc(50% + min(14rem, 28vw) - 1rem), transparent calc(50% + min(14rem, 28vw) + 1.6rem));
+          mask-image: linear-gradient(90deg, transparent calc(50% - min(14rem, 28vw) - 1.6rem), #000 calc(50% - min(14rem, 28vw) + 1rem), #000 calc(50% - 1.6rem), transparent calc(50% - 1rem), transparent calc(50% + 1rem), #000 calc(50% + 1.6rem), #000 calc(50% + min(14rem, 28vw) - 1rem), transparent calc(50% + min(14rem, 28vw) + 1.6rem));
+}
+/* Thicker drift under the header. */
+.xmas-drift { height: 16px; bottom: -5px; }
+
+/* Fir garland with bows and baubles, draped along the top of the header. */
+.xmas-garland {
+  position: absolute; left: 0; right: 0; top: -7px; height: 53px; z-index: 0; pointer-events: none;
+  background: url("assets/xmas-garland.svg?v=1") 0 0 / 240px 53px repeat-x;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / .45));
+  transform-origin: 50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-garland { animation: xmas-sway 7s ease-in-out infinite; }
+}
+@keyframes xmas-sway { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(.12deg) translateY(1px); } }
+html.xmas .site-header .header-inner { z-index: 1; }
+@media (max-width: 760px) {
+  .xmas-garland { height: 34px; background-size: 154px 34px; top: -5px; }
+}
+
+/* Snowflakes instead of the gold diamonds between the strip's texts (the original markup stays untouched). */
+html.xmas .xmas-announce b:not(.xmas-star) { font-size: 0; }
+html.xmas .xmas-announce b:not(.xmas-star)::before { content: "❄"; font-size: .62rem; }
+@media (max-width: 600px) { html.xmas .xmas-announce b:not(.xmas-star)::before { font-size: .56rem; } }

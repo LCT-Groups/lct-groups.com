@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44">
+  <!-- One swag of a fir garland, repeated along the top of the header. Bows sit on the tile edges so it tiles seamlessly. -->
+  <defs>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ff8a8a"/>
+      <stop offset=".45" stop-color="#c81e32"/>
+      <stop offset="1" stop-color="#5e0a16"/>
+    </radialGradient>
+    <radialGradient id="ballgold" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset=".5" stop-color="#e3c27a"/>
+      <stop offset="1" stop-color="#7a5a1c"/>
+    </radialGradient>
+    <linearGradient id="bow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0c8"/>
+      <stop offset=".5" stop-color="#e3c27a"/>
+      <stop offset="1" stop-color="#9c7428"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <!-- fir body: dark core, needle layers, light tips -->
+    <path d="M0 6 Q100 40 200 6" stroke="#10291a" stroke-width="13"/>
+    <path d="M0 6 Q100 40 200 6" stroke="#1d4a2c" stroke-width="11" stroke-dasharray="1.6 2.2"/>
+    <path d="M0 3 Q100 37 200 3" stroke="#2c6b3d" stroke-width="5" stroke-dasharray="1.2 3.1"/>
+    <path d="M0 9 Q100 43 200 9" stroke="#24583a" stroke-width="4" stroke-dasharray="1 2.6"/>
+    <path d="M0 5 Q100 39 200 5" stroke="#4a9460" stroke-width="2" stroke-dasharray=".8 5.5"/>
+    <!-- snow dusting on top of the needles -->
+    <path d="M0 1.5 Q100 35.5 200 1.5" stroke="#f7fbff" stroke-width="2.4" stroke-dasharray="5 7 2 9" opacity=".95"/>
+    <path d="M0 3 Q100 37 200 3" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="1 11" opacity=".8"/>
+  </g>
+  <!-- baubles hanging from the swag -->
+  <line x1="100" y1="22" x2="100" y2="28" stroke="#c9a85a" stroke-width=".8"/>
+  <rect x="97.6" y="27" width="4.8" height="2.6" rx=".6" fill="#c9a85a"/>
+  <circle cx="100" cy="34.4" r="5.6" fill="url(#ball)"/>
+  <ellipse cx="98" cy="32.3" rx="1.6" ry="1" fill="#fff" opacity=".55"/>
+  <line x1="62" y1="17.5" x2="62" y2="22" stroke="#c9a85a" stroke-width=".8"/>
+  <circle cx="62" cy="25.6" r="3.6" fill="url(#ballgold)"/>
+  <line x1="138" y1="17.5" x2="138" y2="22" stroke="#c9a85a" stroke-width=".8"/>
+  <circle cx="138" cy="25.6" r="3.6" fill="url(#ballgold)"/>
+  <!-- bows on both tile edges (each half shows, together they form one bow) -->
+  <g id="b">
+    <path d="M0 6 C-9 -1 -15 3 -12 9 C-9 13 -4 10 0 6 Z" fill="url(#bow)"/>
+    <path d="M0 6 C9 -1 15 3 12 9 C9 13 4 10 0 6 Z" fill="url(#bow)"/>
+    <path d="M-1 7 L-6 18 L-3.5 17 L-2 20 Z M1 7 L6 18 L3.5 17 L2 20 Z" fill="#c9a85a"/>
+    <circle cx="0" cy="6.4" r="2.6" fill="#e3c27a" stroke="#9c7428" stroke-width=".6"/>
+  </g>
+  <use href="#b" x="200"/>
+</svg>
