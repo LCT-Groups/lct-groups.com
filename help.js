@@ -10,7 +10,7 @@
     { q: 'Was bietet LCT an?', a: 'Social Media aus einer Hand: Positionierung, Content-Produktion, Storys und Reels sowie Social Ads.', link: [home + '#leistungen', 'Leistungen ansehen'] },
     { q: 'Wie läuft ein Projekt ab?', a: 'In drei Schritten: Wir hören zu, Sie sehen einen Entwurf, dann setzen wir um. Auf Wunsch begleiten wir Sie danach Monat für Monat.', link: [home + '#ablauf', 'Zum Ablauf'] },
     { q: 'Was kostet das?', a: 'Jedes Angebot wird auf Ihr Vorhaben zugeschnitten. Die Preise nennen wir nach einem ersten Gespräch.', link: [home + '#projekt', 'Gespräch anfragen'] },
-    { q: 'Projekt oder Abonnement?', a: 'Beides ist möglich: als abgeschlossenes Projekt oder im Abonnement mit laufender Betreuung.', link: [home + '#mandate', 'Mandate ansehen'] },
+    { q: 'Projekt oder Abonnement?', a: 'Beides ist möglich: als abgeschlossenes Projekt oder im Abonnement mit laufender Betreuung.', link: [home + '#mandate', 'Pakete ansehen'] },
     { q: 'Wo sitzt LCT?', a: 'Das Atelier ist in Traunstein im Chiemgau. Erstgespräche gibt es nach Vereinbarung.', link: ['team.html', 'Den Gründer kennenlernen'] },
   ];
 

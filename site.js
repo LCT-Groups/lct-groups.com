@@ -4,6 +4,7 @@ const message = document.getElementById('project-message');
 const address = document.querySelector('.contact-email').getAttribute('href');
 
 const notebook = document.querySelector('.notebook-art');
+if (notebook) {
 const lidButton = notebook.querySelector('.notebook-toggle');
 const screen = notebook.querySelector('#company-story');
 const readingHint = notebook.querySelector('.display-scroll-hint');
@@ -68,6 +69,8 @@ if ('IntersectionObserver' in window) {
   }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(notebook.querySelector('.display-bezel'));
 }
 
+}
+
 form.hidden = false;
 
 document.querySelectorAll('[data-service]').forEach((link) => {
@@ -128,7 +131,7 @@ mapToggle.addEventListener('click', () => {
 });
 
 const tabList = document.querySelector('.service-tabs');
-const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+const tabs = Array.from(tabList?.querySelectorAll('[role="tab"]') || []);
 
 function selectTab(active) {
   for (const tab of tabs) {
@@ -156,7 +159,7 @@ tabs.forEach((tab, index) => {
     next.focus();
   });
 });
-tabList.hidden = false;
+if (tabList) tabList.hidden = false;
 
 // Scrolling and manual playback use the same normalized frame of the sequence.
 const filmTrack = document.querySelector('.film-track');

@@ -1,0 +1,70 @@
+/* Test rebuild (branch test-umbau--claude): calmer hero, proof section, placeholders marked. */
+
+/* Hero: copy left, the before/after pair right, no device and no Designstudio. */
+html.luxe .tu-hero.hero-band { background: radial-gradient(ellipse 55% 70% at 78% 45%, color-mix(in srgb, var(--gold, #e3c27a) 10%, transparent), transparent 70%), linear-gradient(170deg, #030303 10%, #15130f 60%, #1c1a17 100%); }
+html.luxe .tu-hero .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); min-height: auto; padding-block: clamp(4rem, 8vw, 7rem) clamp(5rem, 9vw, 8rem); }
+html.luxe .tu-hero h1 { font-size: clamp(3.1rem, 6.4vw, 6.6rem); }
+.tu-hero .hero-description { max-width: 34rem; }
+.tu-promises { list-style: none; margin: 2.2rem 0 0; padding: 1.4rem 0 0; display: grid; gap: .7rem; border-top: 1px solid color-mix(in srgb, var(--gold, #e3c27a) 30%, transparent); max-width: 34rem; }
+.tu-promises li { position: relative; padding-left: 1.6rem; color: var(--ivory-dim, #dcd3c4); font-size: .98rem; line-height: 1.45; }
+.tu-promises li::before { content: ""; position: absolute; left: 0; top: .55em; width: .7rem; height: 1px; background: var(--gold, #e3c27a); }
+.tu-hero-pair { display: grid; justify-items: center; gap: 1.1rem; color: inherit; text-decoration: none; }
+.tu-hero-pair .pc-pair-teaser .pc-iphone { --w: clamp(10rem, 15.5vw, 15rem); }
+.tu-hero-pair .pc-pair-teaser figure:last-child .pc-iphone { --w: clamp(11rem, 17vw, 16.5rem); }
+.tu-hero-pair:hover .pc-pair-teaser figure:last-child .pc-iphone { transform: translateY(-.4rem); }
+.tu-hero-pair-note { color: var(--ivory-dim, #dcd3c4); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+html.luxe .tu-hero .hero-edge a { color: var(--gold, #e3c27a); border-color: color-mix(in srgb, var(--gold, #e3c27a) 40%, transparent); text-decoration: none; }
+html.luxe .tu-hero .hero-edge a:hover { color: var(--ivory, #f7f2e8); border-color: var(--gold, #e3c27a); }
+html.luxe .tu-hero .hero-edge::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold, #e3c27a) 40%, transparent)); }
+
+/* Work: three cards, a real one and clearly marked placeholders. */
+html.luxe .tu-work { background: var(--ink-deep, #1c1a17); color: var(--ivory, #f7f2e8); padding-block: clamp(5rem, 10vw, 9rem); }
+.tu-work .kollektion-head h2 { color: var(--ivory, #f7f2e8); }
+.tu-work .kollektion-head h2 em { color: var(--gold, #e3c27a); }
+.tu-work .kollektion-head > p:last-child { color: var(--ivory-dim, #dcd3c4); }
+.tu-work-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(1rem, 2vw, 1.6rem); }
+.tu-case { position: relative; display: grid; align-content: start; gap: .8rem; padding: clamp(1.4rem, 2.4vw, 2rem); border: 1px solid color-mix(in srgb, var(--gold, #e3c27a) 28%, transparent); color: inherit; text-decoration: none; background: color-mix(in srgb, var(--ivory, #f7f2e8) 3%, transparent); }
+.tu-case h3 { margin: 0; font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.1 var(--serif, Georgia, serif); }
+.tu-case p { margin: 0; color: var(--ivory-dim, #dcd3c4); line-height: 1.55; }
+.tu-case-tag { font: 500 .66rem/1 var(--sans, sans-serif); letter-spacing: .3em; text-transform: uppercase; color: var(--gold, #e3c27a); }
+.tu-case-film img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: .4rem; }
+.tu-case-more { color: var(--gold, #e3c27a); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+.tu-case-film:hover { border-color: var(--gold, #e3c27a); }
+.tu-case dl { margin: 0; display: grid; gap: .8rem; }
+.tu-case dt { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold, #e3c27a); opacity: .8; }
+.tu-case dd { margin: .2rem 0 0; color: var(--ivory-dim, #dcd3c4); }
+
+/* Placeholders: unmistakable, so nobody mistakes them for content. */
+.tu-placeholder { border-style: dashed; background: repeating-linear-gradient(135deg, transparent 0 12px, color-mix(in srgb, var(--gold, #e3c27a) 5%, transparent) 12px 13px); }
+.tu-placeholder-inline { display: inline-block; padding: .05em .45em; border: 1px dashed currentColor; border-radius: .3em; font-size: .78em; letter-spacing: .04em; opacity: .85; white-space: nowrap; }
+
+/* The film device switch (MacBook, iPad, iPhone) adds nothing for a buyer. */
+.reel-switch { display: none !important; }
+
+/* Mobile: one column, phones below the copy, help button never covers a button. */
+@media (max-width: 860px) {
+  html.luxe .tu-hero .hero { grid-template-columns: 1fr; padding-block: 3rem 5rem; }
+  .tu-hero-pair .pc-pair-teaser .pc-iphone { --w: 40vw; }
+  .tu-hero-pair .pc-pair-teaser figure:last-child .pc-iphone { --w: 43vw; }
+  .tu-work-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .site-nav a[href="#ablauf"] { display: none; }
+  .tu-hero .hero-copy { min-width: 0; }
+  html.luxe .tu-hero h1 { font-size: clamp(2.6rem, 12.5vw, 3.4rem); }
+  html.luxe .tu-hero h1 a.hero-gold { display: inline; }
+  .help-phone { --h: 4.6rem; opacity: .92; }
+  main { padding-bottom: 1rem; }
+}
+
+/* Services section: the id #leistungen moved onto .kollektion, so the old
+   dark #leistungen background must not override the light paper look */
+html.luxe #leistungen.kollektion {
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  color: var(--paper-ink);
+}
+
+/* "Social Media." in the services heading links to the social media page */
+.tu-h2-link { color: var(--paper-gold); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-position: 0 92%; background-repeat: no-repeat; transition: background-size .35s ease; }
+.tu-h2-link em { color: var(--paper-gold); }
+.tu-h2-link:hover, .tu-h2-link:focus-visible { background-size: 0 1px; }

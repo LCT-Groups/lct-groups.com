@@ -31,7 +31,7 @@
     if (v === '0') return 'off';
     if (v === 'nosnow') return 'nosnow';
     if (v === '1') return 'festive';
-    return AUTO && season ? 'festive' : 'off';
+    return 'off'; // test: decoration only on request via the snowflake switch
   }
 
   // ---------- Snow cap on every LCT logo, drawn in the logo's own 500 x 500 coordinates ----------
