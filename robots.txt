@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /mail/
 
-Sitemap: https://lct-groups.com/sitemap.xml
+Sitemap: https://www.lct-groups.com/sitemap.xml
